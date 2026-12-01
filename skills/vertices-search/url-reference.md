@@ -1,6 +1,6 @@
 # Dedicated Agent REST adapter
 
-Anonymous production was activated on 2026-12-01 and passed the six-request Bun smoke without credentials. Earlier operator checks covered all seven protected-preview routes. Toolkit publication and community submission remain separate approvals. The only supported API host is https://api.verticeshq.com/v1/agents/*. No credentials, alternate environment, legacy fallback, redirect following or arbitrary host override.
+Anonymous production was activated on 2026-12-01 and passed the six-request Bun smoke without credentials. Earlier operator checks covered all seven protected-preview routes. Community submission remains a separate approval. The only supported API host is https://api.verticeshq.com/v1/agents/*. No credentials, alternate environment, legacy fallback, redirect following or arbitrary host override.
 
 | Command | API |
 | --- | --- |
@@ -47,9 +47,9 @@ listing data. No source provenance is invented; skills_source remains null when 
 ## Activation gates
 
 - All seven production API routes and cache/authorization gates verified by operator; updated Bun CLI smoke and actual agent runtime checks remain separate.
-- Catalogue/content scope is operator-approved. Anonymous production robots allows only /v1/agents/; Section 8A and toolkit publication remain pending.
+- Catalogue/content scope is operator-approved. Anonymous production robots allows only /v1/agents/; Use is governed by Section 8A of the Terms of Use.
 - Rate limits: 60 total/min/IP, 20 search/similar/discovery/min/IP, 5 batch/min/IP; approximate per Cloudflare location. Daily uncached upstream budget: 10000 total, 5000 search/similar, UTC reset. Cache hits consume none. No bulk collection.
-- Server activation and anonymous acceptance passed with operator approval. Toolkit publication still requires published Section 8A and release approval. Agents must not configure credentials or alternate hosts.
+- Server activation and anonymous acceptance passed with operator approval. Agents must not configure credentials or alternate hosts.
 - Verify cross-page continuation, filter semantics, upstream portal contract, and actual Codex/Claude invocation. No source eligibility bypass.
 
 ### Pagination, timeouts and rich content

@@ -1,8 +1,7 @@
 # Usage and release policy
 
-Anonymous production Agent REST is active. Toolkit publication remains pending
-Section 8A and explicit release approval. The community portal is not enabled
-or submitted upstream. See the [v0.3.0 release notes](release-v0.3.0.md).
+Anonymous production Agent REST is active and governed by Section 8A of the
+Terms of Use. The community portal is not enabled or submitted upstream. See the [v0.3.0 release notes](release-v0.3.0.md).
 
 ## Code and hosted services
 
@@ -11,7 +10,7 @@ content and trademarks are governed separately by the applicable
 [Terms of Use](https://www.verticeshq.com/terms-of-use) and third-party rights.
 The code license is not a general scraping or redistribution license.
 
-The intended API permission is personal, non-commercial job discovery and
+The API permission is personal, non-commercial job discovery and
 application preparation. Bulk harvesting, permanent catalogue replication,
 resale, commercial redistribution and model training require separate written
 permission. Preserve supplied attribution and canonical job links. Refresh stale

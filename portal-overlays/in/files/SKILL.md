@@ -20,8 +20,8 @@ Search [Vertices](https://www.verticeshq.com), an India-first career platform, u
 ## Access restrictions
 
 **Do not enable or submit this portal yet.** The operator approved catalogue-wide
-metadata/content exposure, but public automated-access terms publication and
-release approval remain pending. Controlled production API checks passed on
+metadata/content exposure, but the portal's own release and submission approval
+remain pending. Controlled production API checks passed on
 2026-11-30; anonymous API activation and a bounded smoke passed on 2026-12-01.
 The community portal still requires its own release/submission approval. These checks do not authorize
 public use, website scraping, redistribution or model training. If blocked,
