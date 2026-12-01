@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-This toolkit is pre-release. Security fixes are made on `main` and included in the next release. Once versioned releases are published, only the latest release is supported.
+Security fixes are made on `main` and included in the next release. Only the latest release is supported.
 
 ## Reporting a vulnerability
 

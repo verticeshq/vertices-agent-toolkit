@@ -2,7 +2,7 @@
 
 Bun 1.3+ required. Zero runtime dependencies or install hooks. Run
 `bun install --ignore-scripts`, `bun run typecheck` and `bun test`; tests are
-network-free. Publication remains subject to the repository release policy.
+network-free. Use is subject to the repository usage policy.
 
 The CLI supports only anonymous production at https://api.verticeshq.com.
 No token, environment selector, credential header or access opt-in is supported.

@@ -1,7 +1,7 @@
 # Vertices Agent Toolkit v0.3.0
 
-Publication candidate. The toolkit is not yet publicly released; Section 8A
-publication and release approval remain pending.
+First public release. Use of the Agent REST API is governed by Section 8A of the
+Terms of Use.
 
 ## Included
 

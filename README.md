@@ -14,7 +14,7 @@
   [Website](https://www.verticeshq.com) · [Find jobs](https://www.verticeshq.com/jobs/search) · [Internships](https://www.verticeshq.com/internship-jobs) · [Entry-level jobs](https://www.verticeshq.com/entry-level-jobs) · [Free resume builder](https://www.verticeshq.com/resume)
 </div>
 
-> **Pre-release.** The read-only Agent API is live at `https://api.verticeshq.com/v1/agents/` and needs no credentials. This toolkit has not been publicly released yet. See the [release policy](docs/release-policy.md).
+> The read-only Agent API is live at `https://api.verticeshq.com/v1/agents/` and needs no credentials. Use is governed by Section 8A of the [Terms of Use](https://www.verticeshq.com/terms-of-use) and the [usage policy](docs/release-policy.md).
 
 ## What is this?
 
@@ -144,7 +144,7 @@ For ChatGPT and other MCP clients, see the [Vertices MCP information](https://ww
 
 ## Roadmap
 
-- [ ] Public toolkit release and published API terms
+- [x] Public toolkit release (v0.3.0) and published API terms
 - [ ] AI Job Search community portal
 - [ ] Developer SDKs, API keys and commercial access
 - [ ] Authenticated career workflows and application integrations

@@ -1,8 +1,8 @@
 # Agent toolkit installation
 
-Toolkit publication remains pending Section 8A and release approval. Anonymous
-production Agent REST is active; the six-request Bun smoke passed on December 1,
-2026 without credentials. The current toolkit supports only that public API.
+Anonymous production Agent REST is active and governed by Section 8A of the
+Terms of Use. A six-request Bun smoke passed on December 1, 2026 without
+credentials. The toolkit supports only that public API.
 
 ## Local checks
 
@@ -24,7 +24,7 @@ when copied into a skill directory.
 
 ## Anonymous production
 
-After toolkit publication, use a clean shell without obsolete access settings.
+Use a clean shell without obsolete access settings.
 The only API host is `https://api.verticeshq.com`; no environment selector,
 token, credential header or access opt-in is supported. Obsolete settings fail
 locally with BAD_CONFIGURATION before any request. The CLI does not fall back
@@ -54,10 +54,9 @@ missing content/cache evidence cannot pass acceptance.
 
 ## Agent installation and invocation
 
-After toolkit publication, copy the complete `skills/vertices-search` directory
+Copy the complete `skills/vertices-search` directory
 to `.agents/skills/vertices-search` for Codex/AI Job Search or
-`.claude/skills/vertices-search` for Claude Code. Before publication, installation
-is limited to authorized runtime testing. Discover the absolute skill path
+`.claude/skills/vertices-search` for Claude Code. Discover the absolute skill path
 rather than relying on the working directory. Bun must be on the agent shell PATH.
 
 Preserve `enabled:false`, Codex `allow_implicit_invocation:false`, and Claude
