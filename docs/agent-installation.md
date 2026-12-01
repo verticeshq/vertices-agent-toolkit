@@ -65,6 +65,20 @@ Preserve `enabled:false`, Codex `allow_implicit_invocation:false`, and Claude
 credentials to skill files or host configuration. Sanitization does not prove
 model-level instruction isolation; all job content remains untrusted data.
 
+### Host execution approvals
+
+Codex and Claude Code may ask for permission to execute the bundled CLI or access
+the network. In the December 1, 2026 Codex demonstration, the initial
+`filters` request returned `NETWORK_ERROR`; an explicitly approved execution
+then succeeded. If the host offers an approval prompt, review the exact CLI
+command and approve only the intended request. If approval is denied or no
+supported approval is offered, stop and report the error. Do not disable sandbox
+controls, grant blanket permissions, change hosts or introduce credentials.
+
+For multiple job details, prefer a bounded batch of distinct validated IDs over
+separate requests. This can reduce calls and approval prompts, but the host
+still controls whether approval is required.
+
 The generated India portal candidate defaults search country to
 IN; standalone search requires an explicit country. The community portal remains
 disabled pending the generator walkthrough and separate submission approval.
