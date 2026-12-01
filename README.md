@@ -27,7 +27,7 @@ Codex discovered the skill, requested host execution approval after an initial n
 
 **Animated walkthrough** — AI-generated recreation based on the live Codex demonstration. Commands, text and URLs in the animation are illustrative; see the original screenshots below for actual execution evidence.
 
-![Animated walkthrough of Vertices job discovery with Codex](assets/demos/codex-demo.gif)
+![Animated walkthrough of Vertices job discovery with Codex](assets/demos/Animated%20Terminal%20Job%20Search%20Summary.gif)
 
 <details>
 <summary>View actual execution screenshots</summary>
