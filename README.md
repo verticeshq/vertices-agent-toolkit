@@ -25,11 +25,9 @@ A live Windows Codex CLI (v0.160.1) demonstration on December 1, 2026 used the p
 
 Codex discovered the skill, requested host execution approval after an initial network error, searched across pages, retrieved job descriptions and returned five full-time roles with canonical Vertices job links. It explained the two strongest matches, excluded a listing whose description required Python, and flagged conflicting experience or workplace information. The run took 1 minute 23 seconds.
 
-<!-- Maintainer: add the three authentic, privacy-cropped PNGs to assets/demos/ and enable the image markup below before marking this PR ready.
 ![Codex explicit skill invocation](assets/demos/codex-invocation.png)
 ![Codex job search results](assets/demos/codex-results.png)
 ![Codex detailed job analysis](assets/demos/codex-detail.png)
--->
 
 This is a dated demonstration, not a current vacancy list. The seven-day filter refers to listing updates, not independently verified publication dates. Claude Code installation is supported by the toolkit; a separate live demonstration is pending.
 
