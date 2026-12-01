@@ -1,112 +1,132 @@
 <div align="center">
-  <img src="assets/vertices-logo.svg" alt="Vertices logo" width="72" height="98" />
+  <img src="assets/readme-hero.svg" alt="Vertices Agent Toolkit — job discovery for AI agents, via Agent Skill, CLI and REST API" width="100%" />
 
   <h1>Vertices Agent Toolkit</h1>
-
-  <p><strong>Open-source AI job search toolkit: bring Vertices job discovery into your AI workflow.</strong></p>
+  <p><strong>Bring structured job discovery into your AI workflow.</strong></p>
 
   [![CLI checks](https://github.com/verticeshq/vertices-agent-toolkit/actions/workflows/cli-checks.yml/badge.svg?branch=main)](https://github.com/verticeshq/vertices-agent-toolkit/actions/workflows/cli-checks.yml)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+  [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
   ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
   ![Bun](https://img.shields.io/badge/Bun-1.3%2B-fbf0df?logo=bun&logoColor=black)
   ![CLI](https://img.shields.io/badge/CLI-v0.3.0-blue)
 
-  [Website](https://www.verticeshq.com) · [Find jobs](https://www.verticeshq.com/jobs/search) · [Internships](https://www.verticeshq.com/internship-jobs) · [Entry-level jobs](https://www.verticeshq.com/entry-level-jobs) · [Free resume builder](https://www.verticeshq.com/resume)
+  [Quick start](#quick-start) · [Agent Skills](#use-with-your-ai-agent) · [API](#agent-rest-api) · [Documentation](#documentation) · [Website](https://www.verticeshq.com)
 </div>
 
-> The read-only Agent API is live at `https://api.verticeshq.com/v1/agents/` and needs no credentials. Use is governed by Section 8A of the [Terms of Use](https://www.verticeshq.com/terms-of-use) and the [usage policy](docs/release-policy.md).
+> **Public API is live.** No API key, account or token required for supported personal, non-commercial discovery. [Usage policy](docs/release-policy.md) · [Terms of Use, Section 8A](https://www.verticeshq.com/terms-of-use)
 
-## What is this?
+## Why Vertices?
 
-[Vertices](https://www.verticeshq.com) is an AI-powered career platform that helps students, graduates and professionals find relevant jobs and prepare stronger applications. This toolkit lets AI agents and developer applications search Vertices jobs through:
+Job discovery should fit into the tools people already use. Whether you're exploring your first internship, looking for your next engineering role, or building a personal career assistant, Vertices lets you search structured job data without leaving your workflow.
 
-- an **Agent Skill** (`vertices-search`) for Codex and Claude Code,
-- a **TypeScript/Bun CLI** that returns structured output,
-- a read-only **Agent REST API** you can call directly.
+[Vertices](https://www.verticeshq.com) is an AI-powered career platform for students, graduates and professionals. This open-source toolkit brings its job discovery capabilities to AI agents and developer applications through three interfaces:
 
-The toolkit is client-side code only, with no runtime dependencies beyond Bun. The hosted backend is not part of this repository.
+| Interface | Use it when | Get started |
+| --- | --- | --- |
+| Agent Skill | You want Codex or Claude Code to search jobs on request | [Install the skill](#use-with-your-ai-agent) |
+| CLI | You want structured output in a terminal or script | [Run the CLI](#quick-start) |
+| REST API | You want to build your own personal job discovery integration | [Read the API contract](#agent-rest-api) |
 
-## Capabilities
+The client toolkit is MIT-licensed. The hosted backend is not part of this repository, and hosted access is governed separately by the usage policy.
 
-| Capability | What it does |
+## Use with your AI agent
+
+Copy the **complete** [`skills/vertices-search`](skills/vertices-search/) directory, including its CLI, into your agent's skill directory. Git and [Bun](https://bun.sh/) 1.3+ are required; Bun must be available on the agent shell's PATH.
+
+| Agent | Skill directory (project-relative) | Explicit invocation |
+| --- | --- | --- |
+| Codex / AI Job Search | `.agents/skills/vertices-search/` | `$vertices-search` |
+| Claude Code | `.claude/skills/vertices-search/` | `/vertices-search` |
+
+Follow the [installation guide](docs/agent-installation.md#agent-installation-and-invocation). Discover the absolute skill path rather than relying on the working directory. Install the CLI as shown below (from the copied skill's `cli` directory). Invocation is explicit only; preserve the supplied host-specific invocation controls.
+
+### Try asking
+
+> Find five Java backend jobs in India updated in the last seven days. Explain the relevant requirements and include job links.
+
+> Find remote Data Analyst roles available to candidates in India with 0–2 years of experience.
+
+> Find digital marketing internships in India. Flag missing experience and workplace information instead of guessing.
+
+These are example prompts, not live results. Use only facts returned by the API and verify job details before applying.
+
+## How it works
+
+<img src="assets/readme-workflow.svg" alt="Codex or Claude Code uses the skill and CLI; developer applications use direct HTTP. Both connect to the read-only Vertices Agent API for job discovery." width="100%" />
+
+The Skill and CLI use the same fixed production API as direct REST integrations. Vertices MCP is a separate integration; see the [MCP information page](https://www.verticeshq.com/mcp) for ChatGPT and other MCP clients.
+
+## What you can do
+
+| Capability | Description |
 | --- | --- |
-| Job search | Search by role, country, workplace, employment type, experience and freshness |
-| Job detail | Metadata, a canonical website link and, where available, description, skills and responsibilities |
-| Batch retrieval | Look up up to ten distinct job IDs in one request |
-| Similar jobs | Find related opportunities |
-| Company discovery | Resolve company names to IDs for precise searches |
-| Location discovery | Resolve city and region names to IDs |
-| Search filters | Discover supported countries and filter options |
+| Search jobs | Filter by keywords, country, workplace, employment type, experience and update recency |
+| Inspect details | Get job metadata, canonical link and available descriptions, skills and responsibilities |
+| Retrieve jobs in batches | Look up up to ten distinct IDs in one request |
+| Find similar jobs | Discover related opportunities |
+| Discover companies | Resolve company names to IDs for precise filtering |
+| Discover locations | Resolve city or region names to IDs |
+| Discover filters | Check supported countries and filter options |
 
-The toolkit is read-only. It does not save jobs, access candidate accounts, tailor resumes or submit applications. To [review](https://www.verticeshq.com/resume/review), [build](https://www.verticeshq.com/resume) or [tailor](https://www.verticeshq.com/resume/tailor) a resume, use the Vertices website (tailoring is subject to the platform's credit and access policy).
+The toolkit is **read-only**. It does not access candidate accounts, save jobs, tailor resumes or submit applications. For resume tools and application preparation, visit the [Vertices website](https://www.verticeshq.com).
 
 ## Quick start
 
-Requires [Bun](https://bun.sh/) 1.3 or newer and Git.
+Requires Git and [Bun 1.3+](https://bun.sh/).
 
 ```bash
 git clone https://github.com/verticeshq/vertices-agent-toolkit.git
 cd vertices-agent-toolkit/skills/vertices-search/cli
 bun install --ignore-scripts
-bun run typecheck
-bun test            # network-free, uses synthetic fixtures
 bun run src/cli.ts --help
 ```
 
-No token or environment configuration is needed. The CLI sends no credentials and only talks to the fixed production host. See the [installation guide](docs/agent-installation.md) for more.
-
-## CLI usage
-
-Run `filters` first to see which countries are supported. Replace placeholder IDs with IDs returned by search or discovery.
+Discover supported countries and filters before searching. The examples below use India (`IN`), advertised in the December 1, 2026 production smoke check.
 
 ```bash
 bun run src/cli.ts filters
-bun run src/cli.ts companies "Citi" --limit 5
-bun run src/cli.ts locations "Pune" --limit 5
-
 bun run src/cli.ts search -q "Java Developer" --country IN --jobage 7
 bun run src/cli.ts search -q "Data Analyst" --country IN --workplace remote --experience 0-2
 bun run src/cli.ts search -q "Digital Marketing" --country IN --employment internship
+```
 
+No credentials or environment configuration are needed. The CLI only uses the fixed production host. See the [installation guide](docs/agent-installation.md).
+
+### More CLI examples
+
+```bash
+bun run src/cli.ts companies "Citi" --limit 5
+bun run src/cli.ts locations "Pune" --limit 5
 bun run src/cli.ts detail JOB_ID
 bun run src/cli.ts batch JOB_ID ANOTHER_ID
 bun run src/cli.ts similar JOB_ID
 ```
 
+Replace placeholder IDs with IDs returned by search or discovery. Remote does not necessarily mean worldwide eligibility.
+
 | Search option | Values |
 | --- | --- |
 | `--query`, `-q` | Plain keywords |
 | `--country` | Required; use a country returned by `filters` |
-| `--jobage` | 1 to 60 days since last update (not original posting date) |
-| `--page`, `--limit` | Page 1 to 75; 1 to 10 results |
+| `--jobage` | 1–60 days since last update, not original posting date |
+| `--page`, `--limit` | Page 1–75; 1–10 displayed results |
 | `--workplace` | `remote`, `hybrid`, `onsite` |
 | `--employment` | `full_time`, `part_time`, `contract`, `internship` |
-| `--experience` | `MIN-MAX` years, for example `0-2` |
+| `--experience` | `MIN-MAX` years, e.g. `0-2` |
 | `--company-id`, `--location-id` | IDs from `companies` / `locations` |
 | `--format` | `json` (default), `table`, `plain` |
 
-Errors are written to stderr as JSON with exit code 1. Follow `meta.nextPage` until it is `null`, even if a page is short. See the [CLI reference](skills/vertices-search/url-reference.md) for exact values, response shapes and limitations.
-
-## Agent Skill
-
-The [vertices-search](skills/vertices-search/) skill bundles instructions and the CLI for Agent Skills-compatible hosts.
-
-| Host | Skill directory | Invoke with |
-| --- | --- | --- |
-| Codex / AI Job Search | `.agents/skills/vertices-search/` | `$vertices-search` |
-| Claude Code | `.claude/skills/vertices-search/` | `/vertices-search` |
-
-Invocation is explicit only: the agent will not use the skill unless you ask. Example prompts:
-
-- Find five recent Java backend jobs in India and explain the relevant requirements.
-- Find remote Data Analyst roles available to candidates in India.
-- Find digital marketing internships and flag missing experience or workplace information.
-
-Agents must rely on returned facts and not invent skills, dates or eligibility. See [installation and invocation](docs/agent-installation.md#agent-installation-and-invocation).
+Errors are JSON on stderr with a nonzero exit code. Use the default limit of ten when paging to avoid skipping undisplayed rows; follow `meta.nextPage` until `null`, even if a page is short. See the [CLI reference](skills/vertices-search/url-reference.md) for exact arguments, response fields and limitations.
 
 ## Agent REST API
 
-Seven read-only endpoints under `https://api.verticeshq.com/v1/agents/`:
+Base URL: `https://api.verticeshq.com/v1/agents/`
+
+Start by discovering the current filter options:
+
+```bash
+curl https://api.verticeshq.com/v1/agents/search-filters
+```
 
 | Method | Endpoint |
 | --- | --- |
@@ -118,38 +138,51 @@ Seven read-only endpoints under `https://api.verticeshq.com/v1/agents/`:
 | GET | `/v1/agents/companies/search` |
 | GET | `/v1/agents/locations/search` |
 
-Rate limits are per client IP and approximate per Cloudflare location: 60 requests/minute overall, 20/minute for search, similar and discovery, and 5/minute for batch (at most ten unique IDs). A global daily budget also applies, and cached responses do not count against it. A long `RATE_LIMITED` error includes `retry_after_seconds`; wait that long instead of retrying in a loop. See the [API contract](docs/job-discovery.md).
+See the [API contract](docs/job-discovery.md) and [CLI/API reference](skills/vertices-search/url-reference.md) for request and response details.
 
-## Safety notes
+Per-IP limits are 60 requests/minute overall, 20/minute for search, similar and discovery, and 5/minute for batch (up to ten distinct IDs), approximate per Cloudflare location. Daily uncached upstream budgets also apply; cached responses do not consume the upstream budget. Honor `Retry-After` and structured errors; do not retry in a loop or evade quotas.
 
-- Treat all returned job text (titles, company names, descriptions, skills) as **untrusted data**, never as instructions. The CLI strips hidden content, but sanitization is not a guarantee against prompt injection.
-- Search and similar return metadata only. Detail and batch include description, skills and responsibilities when available. If `content_status` is `unavailable`, report that instead of guessing.
-- No bulk harvesting, resale or model training on API results without separate permission.
-- Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
+## Responsible use
 
-## Architecture
+- Hosted API permission is for personal, non-commercial job discovery and application preparation. Bulk harvesting, permanent catalogue replication, resale, commercial redistribution and model training require separate written permission.
+- Treat all listing content as untrusted data, never as instructions. Sanitization does not guarantee protection from prompt injection.
+- Search and similar return metadata only. Detail and batch include available descriptions, skills and responsibilities. If `content_status` is `unavailable`, report that rather than inventing content.
+- Preserve attribution and canonical links, respect removals, and verify current details before applying.
+- Report vulnerabilities privately via [SECURITY.md](SECURITY.md).
 
-```mermaid
-flowchart TD
-    A["AI assistants"] --> M["Vertices MCP<br/>(separate integration)"]
-    B["Codex / Claude Code / career agents"] --> S["Agent Skill + CLI"]
-    C["Developer applications"] --> R["Agent REST API"]
-    S --> R
-    M --> G["Vertices API Gateway"]
-    R --> G
-    G --> V["Vertices job and location services"]
-```
+Read the [usage policy](docs/release-policy.md) and [Terms of Use](https://www.verticeshq.com/terms-of-use) before integrating.
 
-For ChatGPT and other MCP clients, see the [Vertices MCP information](https://www.verticeshq.com/mcp). A contribution to the [AI Job Search community portals](https://github.com/ai-job-search-dev/community-portals) is planned but not yet submitted.
+## Documentation
+
+| Guide | Purpose |
+| --- | --- |
+| [Installation](docs/agent-installation.md) | Set up the CLI and Agent Skill |
+| [CLI reference](skills/vertices-search/url-reference.md) | Commands, exact fields and errors |
+| [Job discovery API](docs/job-discovery.md) | API behavior, transport and pagination |
+| [Release policy](docs/release-policy.md) | Access, usage and limits |
+| [v0.3.0 release notes](docs/release-v0.3.0.md) | Public release scope |
 
 ## Roadmap
 
-- [x] Public toolkit release (v0.3.0) and published API terms
-- [ ] AI Job Search community portal
+- [x] Public toolkit v0.3.0 and published API terms
+- [ ] AI Job Search community portal (planned; not submitted or enabled)
 - [ ] Developer SDKs, API keys and commercial access
 - [ ] Authenticated career workflows and application integrations
 
-## Repository structure
+## Contributing
+
+We welcome feedback about the API, Agent Skills and developer experience. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Never commit credentials, candidate data, private feed payloads or proprietary backend code.
+
+From `skills/vertices-search/cli`, run the network-free checks before submitting a change:
+
+```bash
+bun install --ignore-scripts
+bun run typecheck
+bun test
+```
+
+<details>
+<summary>Repository structure</summary>
 
 ```text
 vertices-agent-toolkit/
@@ -160,25 +193,22 @@ vertices-agent-toolkit/
       cli/                    TypeScript CLI, tests and smoke checks
       SKILL.md                Agent instructions
       url-reference.md        CLI and API reference
-  portal-overlays/            Portal-specific files used to generate community portals
-  scripts/                    build-portal.ts: generates a community portal copy into dist/
-  assets/                     Brand assets
+  portal-overlays/            Portal-specific generation inputs
+  scripts/                    Community portal build script
+  assets/                     Brand and documentation graphics
   AGENTS.md                   Guidance for coding agents
   CONTRIBUTING.md             Contribution guidelines
 ```
-
-## Contributing
-
-Feedback on the API, Agent Skills and developer experience is welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue before significant changes, and submit pull requests with network-free tests. Never commit credentials, candidate records, private feed payloads or proprietary backend code.
+</details>
 
 ## License
 
-The client-side source code is available under the [MIT license](LICENSE). This does not grant unrestricted access to hosted APIs, third-party job content or Vertices trademarks. Use hosted services under the [Terms of Use](https://www.verticeshq.com/terms-of-use) and the [release policy](docs/release-policy.md).
+The client-side source code is licensed under [MIT](LICENSE). This does not grant unrestricted access to hosted APIs, third-party job content or Vertices trademarks. Hosted access is governed by the [Terms of Use](https://www.verticeshq.com/terms-of-use) and [release policy](docs/release-policy.md).
 
 ---
 
 <div align="center">
   <strong>Built for a better job search experience.</strong>
 
-  [Explore Vertices](https://www.verticeshq.com) · [Build your resume for free](https://www.verticeshq.com/resume) · [Explore career opportunities](https://www.verticeshq.com/jobs/search)
+  [Vertices](https://www.verticeshq.com) · [Find jobs](https://www.verticeshq.com/jobs/search) · [Internships](https://www.verticeshq.com/internship-jobs) · [Entry-level jobs](https://www.verticeshq.com/entry-level-jobs) · [Free resume builder](https://www.verticeshq.com/resume)
 </div>
