@@ -1,0 +1,14 @@
+{
+  "name": "vertices-agent-toolkit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --timeout 30000 ./scripts/",
+    "build:portal": "bun run scripts/build-portal.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

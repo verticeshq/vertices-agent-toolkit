@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vertices Job Search"
+  short_description: "Read-only job discovery with explicit invocation"
+  default_prompt: "Use $vertices-search for one read-only job search in my chosen country."
+policy:
+  allow_implicit_invocation: false

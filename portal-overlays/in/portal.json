@@ -1,0 +1,40 @@
+{
+  "replace": [
+    {
+      "file": "cli/src/cli.ts",
+      "from": "search -q QUERY --country IN",
+      "to": "search -q QUERY [--country IN]"
+    },
+    {
+      "file": "cli/src/cli.ts",
+      "from": "  if(command===\"search\")buildSearch(f);",
+      "to": "  if(command===\"search\"){f.country??=\"IN\";buildSearch(f);}"
+    },
+    {
+      "file": "cli/package.json",
+      "from": "\"version\": \"0.3.0\"",
+      "to": "\"version\": \"1.0.0\""
+    },
+    {
+      "file": "cli/README.md",
+      "from": "# Vertices CLI",
+      "to": "# Vertices India portal CLI — disabled contribution candidate"
+    },
+    {
+      "file": "cli/README.md",
+      "from": "Standalone search requires an explicit country.",
+      "to": "The portal defaults country to IN; its unpublished manifest version remains 1.0.0."
+    },
+    {
+      "file": "url-reference.md",
+      "from": "Search uses explicit countryCode,",
+      "to": "Portal search defaults countryCode to IN at dispatch if omitted; explicit --country overrides it subject to advertised support. Search uses countryCode,"
+    }
+  ],
+  "append": [
+    {
+      "file": "cli/tests/cli.test.ts",
+      "source": "cli.test.append.ts"
+    }
+  ]
+}
