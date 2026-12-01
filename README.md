@@ -10,10 +10,28 @@
   ![Bun](https://img.shields.io/badge/Bun-1.3%2B-fbf0df?logo=bun&logoColor=black)
   ![CLI](https://img.shields.io/badge/CLI-v0.3.0-blue)
 
-  [Quick start](#quick-start) · [Agent Skills](#use-with-your-ai-agent) · [API](#agent-rest-api) · [Documentation](#documentation) · [Website](https://www.verticeshq.com)
+  [Live demo](#see-vertices-in-action) · [Quick start](#quick-start) · [Agent Skills](#use-with-your-ai-agent) · [API](#agent-rest-api) · [Documentation](#documentation) · [Website](https://www.verticeshq.com)
 </div>
 
 > **Public API is live.** No API key, account or token required for supported personal, non-commercial discovery. [Usage policy](docs/release-policy.md) · [Terms of Use, Section 8A](https://www.verticeshq.com/terms-of-use)
+
+## See Vertices in action
+
+### Codex — Java backend job discovery
+
+A live Windows Codex CLI (v0.160.1) demonstration on December 1, 2026 used the public `vertices-search` skill and production API. The user explicitly invoked:
+
+> $vertices-search Find 5 Java backend developer jobs in India updated in the last 7 days. Retrieve detailed information for the two most relevant jobs. Show company, location, experience, required skills and application links. Explain why each job is relevant using returned facts.
+
+Codex discovered the skill, requested host execution approval after an initial network error, searched across pages, retrieved job descriptions and returned five full-time roles with canonical Vertices job links. It explained the two strongest matches, excluded a listing whose description required Python, and flagged conflicting experience or workplace information. The run took 1 minute 23 seconds.
+
+<!-- Maintainer: add the three authentic, privacy-cropped PNGs to assets/demos/ and enable the image markup below before marking this PR ready.
+![Codex explicit skill invocation](assets/demos/codex-invocation.png)
+![Codex job search results](assets/demos/codex-results.png)
+![Codex detailed job analysis](assets/demos/codex-detail.png)
+-->
+
+This is a dated demonstration, not a current vacancy list. The seven-day filter refers to listing updates, not independently verified publication dates. Claude Code installation is supported by the toolkit; a separate live demonstration is pending.
 
 ## Why Vertices?
 
