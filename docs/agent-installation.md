@@ -54,6 +54,41 @@ missing content/cache evidence cannot pass acceptance.
 
 ## Agent installation and invocation
 
+### Install using the skills CLI
+
+Requires Node.js 22.20+ with `npx`, Git and Bun 1.3+ on the agent shell PATH.
+Run from the intended project directory:
+
+```bash
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search
+```
+
+Or select one host explicitly:
+
+```bash
+# Codex (copy mode tested on Windows)
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a codex --copy
+# Claude Code (installer option documented upstream; live execution pending)
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a claude-code --copy
+```
+
+Review the installer selection and restart the agent if needed. Installation is project-scoped by default. The bundled CLI does not require `bun install` for runtime execution; development checks use dev dependencies. The installer fetches from GitHub, independent of public skills.sh indexing.
+
+### Verify and maintain the installation
+
+```bash
+npx skills list
+npx skills check
+npx skills update vertices-search -p
+npx skills remove vertices-search
+```
+
+Use these commands individually as needed, from the project where the skill is installed. Review changes before updating; removal is optional and removes the selected skill from this project. See the [upstream CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for scopes and options. These maintenance commands follow upstream documentation; update and removal were not exercised in the December 2 test.
+
+For Codex, verify `.agents/skills/vertices-search/SKILL.md`, `agents/openai.yaml`, `cli/src/cli.ts` and `url-reference.md` (the latter three relative to the installed skill directory). Run `bun run .agents/skills/vertices-search/cli/src/cli.ts --help` as a network-free check. For Claude Code, use the corresponding `.claude/skills/vertices-search/` path and verify the supplied explicit-invocation metadata.
+
+### Manual installation fallback
+
 Copy the complete `skills/vertices-search` directory
 to `.agents/skills/vertices-search` for Codex/AI Job Search or
 `.claude/skills/vertices-search` for Claude Code. Discover the absolute skill path
@@ -64,6 +99,18 @@ Preserve `enabled:false`, Codex `allow_implicit_invocation:false`, and Claude
 `$vertices-search` in Codex or `/vertices-search` in Claude Code. Never add
 credentials to skill files or host configuration. Sanitization does not prove
 model-level instruction isolation; all job content remains untrusted data.
+
+### December 2, 2026 installation validation
+
+A fresh Windows project reported `vertices-search` in `npx skills list` with source `verticeshq/vertices-agent-toolkit`. Codex explicitly invoked the installed skill, resolved the project skill path and executed `--help` without network access (exit 0). Production checks used Bun 1.4.5 and explicit host approval where needed.
+
+| Operation | Observed command wall time | Outcome |
+| --- | ---: | --- |
+| Filters | 0.430 s | Exit 0; IN advertised |
+| Data Analyst search (IN, 0-2 years, 7-day updates) | 1.933 s | Exit 0; four listings |
+| Batch detail (three distinct IDs) | 1.441 s | Exit 0; three usable records, no missing IDs |
+
+The agent excluded senior roles and distinguished confirmed experience requirements from missing experience data. One result explicitly supported experience within the requested range; another relevant role had unconfirmed experience. The search filter alone did not establish eligibility. An initial command-runner attempt had no output and was stopped; subsequent isolated checks passed. The cause of the initial stall was not established. Public search with `npx skills find vertices-search --owner verticeshq` returned no matches on the test date. Direct installation is verified; public indexing, update/removal execution and a live Claude Code run are not. No claims of Copilot or OpenCode runtime verification are made.
 
 ### Host execution approvals
 
