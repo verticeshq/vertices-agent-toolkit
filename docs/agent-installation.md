@@ -68,7 +68,7 @@ Or select one host explicitly:
 ```bash
 # Codex (copy mode tested on Windows)
 npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a codex --copy
-# Claude Code (installer option documented upstream; live execution pending)
+# Claude Code (project-local runtime verified on Windows)
 npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a claude-code --copy
 ```
 
@@ -110,7 +110,19 @@ A fresh Windows project reported `vertices-search` in `npx skills list` with sou
 | Data Analyst search (IN, 0-2 years, 7-day updates) | 1.933 s | Exit 0; four listings |
 | Batch detail (three distinct IDs) | 1.441 s | Exit 0; three usable records, no missing IDs |
 
-The agent excluded senior roles and distinguished confirmed experience requirements from missing experience data. One result explicitly supported experience within the requested range; another relevant role had unconfirmed experience. The search filter alone did not establish eligibility. An initial command-runner attempt had no output and was stopped; subsequent isolated checks passed. The cause of the initial stall was not established. Public search with `npx skills find vertices-search --owner verticeshq` returned no matches on the test date. Direct installation is verified; public indexing, update/removal execution and a live Claude Code run are not. No claims of Copilot or OpenCode runtime verification are made.
+The agent excluded senior roles and distinguished confirmed experience requirements from missing experience data. One result explicitly supported experience within the requested range; another relevant role had unconfirmed experience. The search filter alone did not establish eligibility. An initial command-runner attempt had no output and was stopped; subsequent isolated checks passed. The cause of the initial stall was not established. The [direct skills.sh listing](https://www.skills.sh/verticeshq/vertices-agent-toolkit/vertices-search) was visible in the operator's browser, but public search with `npx skills find vertices-search --owner verticeshq` returned no matches on the test date. Independent listing retrieval was inconclusive. Direct Codex installation provenance is verified; public search indexing and update/removal execution are not. No claims of Copilot or OpenCode runtime verification are made.
+
+#### Claude Code live validation
+
+A separate Windows project invoked `/vertices-search` explicitly and executed the bundled CLI using an absolute path under `.claude/skills/vertices-search/`. The supplied transcript establishes project-local execution; a separate `npx skills list` provenance record for the Claude project was not provided.
+
+| Operation | Observed agent duration | Outcome |
+| --- | ---: | --- |
+| Help (no network) | 11 s | Exit 0 |
+| Production filters | 10 s | Exit 0; IN advertised; no permission prompt reported |
+| Marketing internship search and batch | 38 s | Two pages, 12 listings; four shortlisted details in one batch |
+
+These are agent durations, not individual CLI wall times. The filters timer was unavailable. Search found three internship matches and one weaker contractor role; the agent disclosed that distinction, missing workplace and experience fields, unspecified skill metadata provenance, and canonical job links. A third page was available but not searched. The run validates live search and batch execution, not completeness of results or strict enforcement of employment and relevance filters.
 
 ### Host execution approvals
 
