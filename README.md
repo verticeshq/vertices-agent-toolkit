@@ -29,7 +29,11 @@ Codex discovered the skill, requested host execution approval after an initial n
 
 ![Animated walkthrough of Vertices job discovery with Codex](assets/demos/Animated%20Terminal%20Job%20Search%20Summary.gif)
 
-This is a dated demonstration, not a current vacancy list. The seven-day filter refers to listing updates, not independently verified publication dates. Claude Code installation is supported by the toolkit; a separate live demonstration is pending.
+This is a dated demonstration, not a current vacancy list. The seven-day filter refers to listing updates, not independently verified publication dates. Claude Code was also validated in a live December 2, 2026 run (see below).
+
+### Claude Code — marketing internship discovery
+
+On December 2, 2026, Claude Code explicitly invoked `/vertices-search` from a separate Windows project. After a network-free help check and successful production filters call, it searched two pages of India listings updated within seven days and retrieved four shortlisted records in one batch. It identified three internship roles and a weaker marketing-engineering contract match, disclosed missing requirements and workplace information, and provided canonical Vertices links. The search agent reported a 38-second run; individual API command timings were not measured. These are dated test observations, not current job recommendations.
 
 ## Why Vertices?
 
@@ -47,14 +51,31 @@ The client toolkit is MIT-licensed. The hosted backend is not part of this repos
 
 ## Use with your AI agent
 
-Copy the **complete** [`skills/vertices-search`](skills/vertices-search/) directory, including its CLI, into your agent's skill directory. Git and [Bun](https://bun.sh/) 1.3+ are required; Bun must be available on the agent shell's PATH.
+Install directly from GitHub with the [skills CLI](https://github.com/vercel-labs/skills). Requires Node.js 22.20+ (with `npx`), Git and [Bun](https://bun.sh/) 1.3+ on the agent shell's PATH.
+
+```bash
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search
+```
+
+Choose your agent when prompted. To target Codex or Claude Code explicitly:
+
+```bash
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a codex --copy
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a claude-code --copy
+```
+
+Run the command for your chosen agent, not both unless needed. Copy mode avoids symlink requirements. The bundled CLI has no runtime package dependencies. Direct installation does not depend on public skills.sh search indexing.
+
+**Verified December 2, 2026:** Windows project installation via skills CLI (source confirmed for both Codex and Claude Code), explicit invocation in Codex and Claude Code, and live production filters, search and batch retrieval in both hosts. See the [installation validation](docs/agent-installation.md#december-2-2026-installation-validation).
+
+[View vertices-search on skills.sh](https://www.skills.sh/verticeshq/vertices-agent-toolkit/vertices-search). The listing was visible in the operator's browser on December 2; CLI search indexing had not yet returned the skill.
 
 | Agent | Skill directory (project-relative) | Explicit invocation |
 | --- | --- | --- |
 | Codex / AI Job Search | `.agents/skills/vertices-search/` | `$vertices-search` |
 | Claude Code | `.claude/skills/vertices-search/` | `/vertices-search` |
 
-Follow the [installation guide](docs/agent-installation.md#agent-installation-and-invocation). Discover the absolute skill path rather than relying on the working directory. Install the CLI as shown below (from the copied skill's `cli` directory). Invocation is explicit only; preserve the supplied host-specific invocation controls.
+For manual installation, updates, removal and verification, follow the [installation guide](docs/agent-installation.md#agent-installation-and-invocation). Discover the absolute skill path rather than relying on the working directory. Invocation is explicit only; preserve the supplied host-specific invocation controls.
 
 ### Try asking
 
