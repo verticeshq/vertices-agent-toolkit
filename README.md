@@ -66,7 +66,7 @@ npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a clau
 
 Run the command for your chosen agent, not both unless needed. Copy mode avoids symlink requirements. The bundled CLI has no runtime package dependencies. Direct installation does not depend on public skills.sh search indexing.
 
-**Verified December 2, 2026:** Windows project installation via skills CLI (Codex source confirmed), explicit invocation in Codex and Claude Code, and live production filters, search and batch retrieval in both hosts. See the [installation validation](docs/agent-installation.md#december-2-2026-installation-validation).
+**Verified December 2, 2026:** Windows project installation via skills CLI (source confirmed for both Codex and Claude Code), explicit invocation in Codex and Claude Code, and live production filters, search and batch retrieval in both hosts. See the [installation validation](docs/agent-installation.md#december-2-2026-installation-validation).
 
 [View vertices-search on skills.sh](https://www.skills.sh/verticeshq/vertices-agent-toolkit/vertices-search). The listing was visible in the operator's browser on December 2; CLI search indexing had not yet returned the skill.
 
