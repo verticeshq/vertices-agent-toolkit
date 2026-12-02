@@ -47,14 +47,29 @@ The client toolkit is MIT-licensed. The hosted backend is not part of this repos
 
 ## Use with your AI agent
 
-Copy the **complete** [`skills/vertices-search`](skills/vertices-search/) directory, including its CLI, into your agent's skill directory. Git and [Bun](https://bun.sh/) 1.3+ are required; Bun must be available on the agent shell's PATH.
+Install directly from GitHub with the [skills CLI](https://github.com/vercel-labs/skills). Requires Node.js 22.20+ (with `npx`), Git and [Bun](https://bun.sh/) 1.3+ on the agent shell's PATH.
+
+```bash
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search
+```
+
+Choose your agent when prompted. To target Codex or Claude Code explicitly:
+
+```bash
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a codex --copy
+npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a claude-code --copy
+```
+
+Run the command for your chosen agent, not both unless needed. Copy mode avoids symlink requirements. The bundled CLI has no runtime package dependencies. Direct installation does not depend on public skills.sh search indexing.
+
+**Verified December 2, 2026:** project installation via skills CLI, explicit Codex invocation on Windows (Bun 1.4.5), and live production filters, search and batch retrieval. Claude Code live execution and public directory discovery remain unverified.
 
 | Agent | Skill directory (project-relative) | Explicit invocation |
 | --- | --- | --- |
 | Codex / AI Job Search | `.agents/skills/vertices-search/` | `$vertices-search` |
 | Claude Code | `.claude/skills/vertices-search/` | `/vertices-search` |
 
-Follow the [installation guide](docs/agent-installation.md#agent-installation-and-invocation). Discover the absolute skill path rather than relying on the working directory. Install the CLI as shown below (from the copied skill's `cli` directory). Invocation is explicit only; preserve the supplied host-specific invocation controls.
+For manual installation, updates, removal and verification, follow the [installation guide](docs/agent-installation.md#agent-installation-and-invocation). Discover the absolute skill path rather than relying on the working directory. Invocation is explicit only; preserve the supplied host-specific invocation controls.
 
 ### Try asking
 
