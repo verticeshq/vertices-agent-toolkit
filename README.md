@@ -29,7 +29,11 @@ Codex discovered the skill, requested host execution approval after an initial n
 
 ![Animated walkthrough of Vertices job discovery with Codex](assets/demos/Animated%20Terminal%20Job%20Search%20Summary.gif)
 
-This is a dated demonstration, not a current vacancy list. The seven-day filter refers to listing updates, not independently verified publication dates. Claude Code installation is supported by the toolkit; a separate live demonstration is pending.
+This is a dated demonstration, not a current vacancy list. The seven-day filter refers to listing updates, not independently verified publication dates. Claude Code was also validated in a live December 2, 2026 run (see below).
+
+### Claude Code — marketing internship discovery
+
+On December 2, 2026, Claude Code explicitly invoked `/vertices-search` from a separate Windows project. After a network-free help check and successful production filters call, it searched two pages of India listings updated within seven days and retrieved four shortlisted records in one batch. It identified three internship roles and a weaker marketing-engineering contract match, disclosed missing requirements and workplace information, and provided canonical Vertices links. The search agent reported a 38-second run; individual API command timings were not measured. These are dated test observations, not current job recommendations.
 
 ## Why Vertices?
 
@@ -62,7 +66,9 @@ npx skills add verticeshq/vertices-agent-toolkit --skill vertices-search -a clau
 
 Run the command for your chosen agent, not both unless needed. Copy mode avoids symlink requirements. The bundled CLI has no runtime package dependencies. Direct installation does not depend on public skills.sh search indexing.
 
-**Verified December 2, 2026:** project installation via skills CLI, explicit Codex invocation on Windows (Bun 1.4.5), and live production filters, search and batch retrieval. Claude Code live execution and public directory discovery remain unverified.
+**Verified December 2, 2026:** Windows project installation via skills CLI (Codex source confirmed), explicit invocation in Codex and Claude Code, and live production filters, search and batch retrieval in both hosts. See the [installation validation](docs/agent-installation.md#december-2-2026-installation-validation).
+
+[View vertices-search on skills.sh](https://www.skills.sh/verticeshq/vertices-agent-toolkit/vertices-search). The listing was visible in the operator's browser on December 2; CLI search indexing had not yet returned the skill.
 
 | Agent | Skill directory (project-relative) | Explicit invocation |
 | --- | --- | --- |
