@@ -15,7 +15,8 @@ test("rejects invalid country, unsupported age, pagination, and reversed experie
 });
 test("omitted country searches globally and explicit country is preserved",async()=>{
   for(const country of [undefined,"IN","US"]){
-    const flags=country===undefined?{query:"Java"}:{query:"Java",country};
+    const flags:Record<string,string>={query:"Java"};
+    if(country!==undefined)flags.country=country;
     await search(flags,async(u,init)=>{
       assert.equal(u,API_BASE+"/v1/agents/jobs/search");
       assert.deepEqual(JSON.parse(String(init?.body)),{query:"Java",offset:0,...(country?{countryCode:country}:{})});
