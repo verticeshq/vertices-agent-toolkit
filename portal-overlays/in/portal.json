@@ -2,11 +2,6 @@
   "replace": [
     {
       "file": "cli/src/cli.ts",
-      "from": "search -q QUERY --country IN",
-      "to": "search -q QUERY [--country IN]"
-    },
-    {
-      "file": "cli/src/cli.ts",
       "from": "  if(command===\"search\")buildSearch(f);",
       "to": "  if(command===\"search\"){f.country??=\"IN\";buildSearch(f);}"
     },
@@ -22,13 +17,18 @@
     },
     {
       "file": "cli/README.md",
-      "from": "Standalone search requires an explicit country.",
+      "from": "Standalone search is global unless --country is provided.",
       "to": "The portal defaults country to IN; its unpublished manifest version remains 1.0.0."
     },
     {
       "file": "url-reference.md",
-      "from": "Search uses explicit countryCode,",
-      "to": "Portal search defaults countryCode to IN at dispatch if omitted; explicit --country overrides it subject to advertised support. Search uses countryCode,"
+      "from": "Search uses optional countryCode (omission searches globally),",
+      "to": "Portal search defaults countryCode to IN at dispatch if omitted; explicit --country overrides it. Search uses countryCode,"
+    },
+    {
+      "file": "cli/tests/cli.test.ts",
+      "from": "const r=run([\"search\",\"-q\",\"Java\"],{VERTICES_FIXTURE_EXPECT_COUNTRY:\"GLOBAL\"});",
+      "to": "const r=run([\"search\",\"-q\",\"Java\"],{VERTICES_FIXTURE_EXPECT_COUNTRY:\"IN\"});"
     }
   ],
   "append": [

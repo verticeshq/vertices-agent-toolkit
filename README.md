@@ -164,7 +164,7 @@ Replace placeholder IDs with IDs returned by search or discovery. Remote does no
 | Search option | Values |
 | --- | --- |
 | `--query`, `-q` | Plain keywords |
-| `--country` | Required; use a country returned by `filters` |
+| `--country` | Optional; omit for global search, or specify a two-letter work-country code |
 | `--jobage` | 1–60 days since last update, not original posting date |
 | `--page`, `--limit` | Page 1–75; 1–10 displayed results |
 | `--workplace` | `remote`, `hybrid`, `onsite` |
@@ -209,7 +209,7 @@ Per-IP limits are 60 requests/minute overall, 20/minute for search, similar and 
 | Agent cannot find the skill | Run `npx skills list` in your project and verify the installed path. Restart the agent if needed. Invoke explicitly using the correct host syntax. |
 | Bun or CLI fails to start | Check `bun --version` and run the bundled CLI with `--help` from its installed path; this needs no network. |
 | `NETWORK_ERROR` or `TIMEOUT` | Check approved connectivity and use the host's normal command/network approval if offered. Stop if denied; do not bypass the sandbox or switch endpoints. |
-| `BAD_ARGUMENT` | Run `filters` and consult the [CLI reference](skills/vertices-search/url-reference.md) for valid country codes and flags. |
+| `BAD_ARGUMENT` | Run `filters` and consult the [CLI reference](skills/vertices-search/url-reference.md) for country syntax and flags. |
 | `BAD_CONFIGURATION` | Use a clean shell without obsolete Vertices access settings. Anonymous production requires no credentials or endpoint override. |
 | `RATE_LIMITED` | Honor the returned retry delay. Do not retry in a loop or evade quotas. |
 | No matches or missing fields | Report the result accurately; do not invent jobs, dates, skills or eligibility. |
