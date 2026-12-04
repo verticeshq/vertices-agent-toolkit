@@ -10,8 +10,18 @@ const page=(jobs:unknown[],offset=0,nextOffset:number|null=null)=>({jobs,offset,
 test("maps readable filters without legacy or candidate fields",()=>{
   assert.deepEqual(buildSearch({country:"in",query:"Java",jobage:"5",page:"2",limit:"5",workplace:"remote",employment:"internship",experience:"0-2","company-id":"co1","location-id":"gn:123"}),{body:{countryCode:"IN",query:"Java",offset:10,updatedWithinDays:5,workplaceType:"remote",employmentType:"internship",experience:"0-2",companyId:"co1",locationId:"gn:123"},page:2,limit:5});
 });
-test("rejects absent country, unsupported age, pagination, and reversed experience",()=>{
-  for(const f of ([{},{country:"IN",jobage:"61"},{country:"IN",page:"76"},{country:"IN",limit:"11"},{country:"IN",experience:"5-2"}] as Record<string,string>[]))assert.throws(()=>buildSearch(f));
+test("rejects invalid country, unsupported age, pagination, and reversed experience",()=>{
+  for(const f of ([{country:"India"},{country:"IN",jobage:"61"},{country:"IN",page:"76"},{country:"IN",limit:"11"},{country:"IN",experience:"5-2"}] as Record<string,string>[]))assert.throws(()=>buildSearch(f));
+});
+test("omitted country searches globally and explicit country is preserved",async()=>{
+  for(const country of [undefined,"IN","US"]){
+    const flags=country===undefined?{query:"Java"}:{query:"Java",country};
+    await search(flags,async(u,init)=>{
+      assert.equal(u,API_BASE+"/v1/agents/jobs/search");
+      assert.deepEqual(JSON.parse(String(init?.body)),{query:"Java",offset:0,...(country?{countryCode:country}:{})});
+      return mock(page([]));
+    });
+  }
 });
 test("short page retains continuation and emits only projected fields",async()=>{
   const fetcher:Fetcher=async(u,init)=>{
@@ -58,6 +68,7 @@ test("similar and discovery use dedicated GET routes and validate response",asyn
 test("filters discover advertised countries and enforce verified pagination contract",async()=>{
   const fixture={countryCodes:["IN"],workplaceTypes:["remote","hybrid","onsite"],employmentTypes:["full_time","part_time","contract","internship"],updatedWithinDays:{min:1,max:60,field:"dates.updated",unit:"rolling_24_hours",boundaries:"exclusive"},experience:{format:"min-max",example:"2-5",min:0,max:99,minLessThanMax:true},pagination:{pageSize:10,offsetMin:0,offsetMax:740,offsetStep:10}};
   assert.deepEqual(await filters(async(u,init)=>{assert.equal(u,API_BASE+"/v1/agents/search-filters");assert.equal(init?.method,"GET");return mock(fixture);}),fixture);
+  assert.deepEqual((await filters(async()=>mock({...fixture,countryCodes:[]}))).countryCodes,[]);
   await assert.rejects(filters(async()=>mock({...fixture,pagination:{...fixture.pagination,pageSize:25}})),{code:"INVALID_RESPONSE"});
 });
 test("bounded retries and distinct access, missing and malformed response errors",async()=>{

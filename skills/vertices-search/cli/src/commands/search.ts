@@ -6,9 +6,9 @@ export function integer(v:string|undefined,fallback:number,max:number){
 }
 export function buildSearch(f:Record<string,string>):{body:Obj,page:number,limit:number}{
   const country=f.country?.toUpperCase();
-  if(!country||!/^[A-Z]{2}$/.test(country))throw new CliError("BAD_ARGUMENT","Explicit --country ISO code is required; check filters");
+  if(country!==undefined&&!/^[A-Z]{2}$/.test(country))throw new CliError("BAD_ARGUMENT","Use a two-letter ISO --country code");
   const page=integer(f.page,1,75),limit=integer(f.limit,10,10);
-  const body:Obj={countryCode:country,offset:(page-1)*10};
+  const body:Obj={...(country===undefined?{}:{countryCode:country}),offset:(page-1)*10};
   if(f.query!==undefined){if(!f.query.trim()||f.query.length>200)throw new CliError("BAD_ARGUMENT","Query must be 1–200 characters");body.query=f.query.trim();}
   if(f.jobage!==undefined)body.updatedWithinDays=integer(f.jobage,7,60);
   for(const [flag,target,values] of [["workplace","workplaceType",["remote","hybrid","onsite"]],["employment","employmentType",["full_time","part_time","contract","internship"]]] as const){

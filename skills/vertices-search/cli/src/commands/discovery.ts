@@ -48,7 +48,7 @@ export async function filters(fetcher?:Fetcher){
   if(u.min!==1||u.max!==60||u.field!=="dates.updated"||u.unit!=="rolling_24_hours"||u.boundaries!=="exclusive"||
     e.format!=="min-max"||e.example!=="2-5"||e.min!==0||e.max!==99||e.minLessThanMax!==true||
     p.pageSize!==10||p.offsetMin!==0||p.offsetMax!==740||p.offsetStep!==10||
-    !Array.isArray(countries)||countries.length<1||countries.length>249||new Set(countries).size!==countries.length||countries.some(x=>typeof x!=="string"||!/^[A-Z]{2}$/.test(x)))
+    !Array.isArray(countries)||countries.length>249||new Set(countries).size!==countries.length||countries.some(x=>typeof x!=="string"||!/^[A-Z]{2}$/.test(x)))
     throw new CliError("INVALID_RESPONSE","Unexpected filter contract");
   return {countryCodes:countries,workplaceTypes:exactSet(d.workplaceTypes,["remote","hybrid","onsite"]),employmentTypes:exactSet(d.employmentTypes,["full_time","part_time","contract","internship"]),
     updatedWithinDays:{min:1,max:60,field:"dates.updated",unit:"rolling_24_hours",boundaries:"exclusive"},

@@ -7,7 +7,7 @@ network-free. Use is subject to the repository usage policy.
 The CLI supports only anonymous production at https://api.verticeshq.com.
 No token, environment selector, credential header or access opt-in is supported.
 Obsolete access settings fail locally before transport. No arbitrary-host
-override, redirect following or fallback exists. Standalone search requires an explicit country.
+override, redirect following or fallback exists. Standalone search is global unless --country is provided.
 
 ```bash
 bun run src/cli.ts filters

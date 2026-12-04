@@ -142,3 +142,9 @@ test("anonymous similar results stay metadata-only",()=>{
   assert.equal("description" in row,false);
   assert.equal("skills" in row,false);
 });
+
+test("standalone search supports global scope",()=>{
+  // The India portal adds its own default at dispatch; adapter tests cover global payloads there too.
+  const r=run(["search","-q","Java"],{VERTICES_FIXTURE_EXPECT_COUNTRY:"GLOBAL"});
+  assert.equal(r.status,0,r.stderr);
+});

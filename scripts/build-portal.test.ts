@@ -59,7 +59,7 @@ test("fails when the source drifts from an overlay replacement", () => {
 });
 
 test("fails when a replacement would match more than once", () => {
-  edit("portal-overlays/in/portal.json", '"from": "search -q QUERY --country IN"', '"from": "const "');
+  edit("portal-overlays/in/portal.json", '"from": "  if(command===\\\"search\\\")buildSearch(f);"', '"from": "const "');
   assert.throws(() => buildPortal("in", root), /expected exactly one match/);
 });
 

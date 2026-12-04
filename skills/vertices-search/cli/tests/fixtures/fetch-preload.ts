@@ -18,7 +18,7 @@ globalThis.fetch=async(input,init)=>{
   const ok=(data:unknown)=>Response.json({code:200,data});
   if(u===base+"/jobs/search"&&init?.method==="POST"){
     const body=JSON.parse(String(init.body));
-    if(body.countryCode!==(process.env.VERTICES_FIXTURE_EXPECT_COUNTRY??"IN"))
+    if(body.countryCode!==(process.env.VERTICES_FIXTURE_EXPECT_COUNTRY==="GLOBAL"?undefined:process.env.VERTICES_FIXTURE_EXPECT_COUNTRY??"IN"))
       throw new Error("Unexpected fixture search country");
     if(body.offset===0)return ok({jobs:[job],offset:0,pageSize:10,nextOffset:variant==="overlap"||variant==="complete"?10:null});
     if(body.offset===10&&variant==="overlap")return ok({jobs:[job],offset:10,pageSize:10,nextOffset:null});

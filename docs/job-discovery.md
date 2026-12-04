@@ -2,8 +2,8 @@
 
 The CLI uses only `https://api.verticeshq.com/v1/agents/` and sends no credentials.
 There is no alternate-host selection, legacy fallback, website scraping or
-account API. Both copies share the same transport; standalone search requires
-an explicit country while the India portal defaults to IN.
+account API. Both copies share the same transport; standalone search is global by default,
+while the India portal defaults to IN.
 
 ## Operations and content
 

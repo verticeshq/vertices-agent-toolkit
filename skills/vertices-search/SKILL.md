@@ -37,7 +37,7 @@ other scripts, live calls or endpoints. Report synthetic results as synthetic.
 
 ## Job discovery
 
-Call filters to discover supported countries, then search with an explicit work country. Never derive the country from the agent's IP or assume that remote means worldwide.
+Search globally when the user has not specified a work country or location. Pass --country only for an explicitly requested or already established work country. Filters advertises countries with active local inventory, not an allowlist. Never derive country from the agent's IP, silently change an explicit country, or assume remote means worldwide.
 
 ```bash
 bun run "<absolute-skill-dir>/cli/src/cli.ts" search -q "Java Developer" --country IN --jobage 7 --limit 5 --format json
