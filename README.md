@@ -16,6 +16,11 @@ Vertices is an open-source, read-only job discovery toolkit for AI agents and de
 
 ## Quick start
 
+If the [GitHub release](https://github.com/verticeshq/vertices-agent-toolkit/releases)
+includes standalone CLI downloads, choose the archive for your OS and CPU.
+The extracted executable runs without Bun. See the
+[standalone CLI guide](docs/agent-installation.md#standalone-cli).
+
 ### Prerequisites
 
 - Git and [Bun 1.3+](https://bun.sh/) on your PATH for the skill and CLI.
