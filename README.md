@@ -7,7 +7,7 @@
   [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
   [![Release](https://img.shields.io/github/v/release/verticeshq/vertices-agent-toolkit)](https://github.com/verticeshq/vertices-agent-toolkit/releases)
   ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-  ![Bun](https://img.shields.io/badge/Bun-1.3%2B-fbf0df?logo=bun&logoColor=black)
+  ![Bun for source builds](https://img.shields.io/badge/Bun-1.3%2B-fbf0df?logo=bun&logoColor=black)
 
   [Quick start](#quick-start) · [Demos](#see-vertices-in-action) · [API](#agent-rest-api) · [Documentation](#documentation) · [Troubleshooting](#troubleshooting) · [Website](https://www.verticeshq.com)
 </div>
@@ -18,7 +18,7 @@ Vertices is an open-source, read-only job discovery toolkit for AI agents and de
 
 ### Download the CLI
 
-[Download Vertices CLI](https://github.com/verticeshq/vertices-agent-toolkit/releases/latest) for Windows x64, macOS (Apple Silicon or Intel), or Linux x64. Verify the archive against its `.sha256` file, then extract it. Run these commands from the extracted directory.
+[Download Vertices CLI](https://github.com/verticeshq/vertices-agent-toolkit/releases/latest) for Windows x64, macOS (Apple Silicon or Intel), or Linux x64. The download includes its runtime. **It runs without Bun, Node.js, or Git.** Verify the archive against its `.sha256` file, extract it, and run these commands from the extracted directory.
 
 ```bash
 ./vertices --version
@@ -27,11 +27,11 @@ Vertices is an open-source, read-only job discovery toolkit for AI agents and de
 
 On Windows PowerShell, use `.\vertices.exe` in place of `./vertices`. Add the executable’s directory to your PATH to run `vertices` from anywhere. See the [standalone CLI guide](docs/agent-installation.md#standalone-cli) for details.
 
-### Prerequisites for the skill and source CLI
+### Prerequisites for the Agent Skill and source CLI
 
-- Git and [Bun 1.3+](https://bun.sh/) on your PATH for the skill and CLI.
-- Node.js 22.20+ with `npx` for installation via the [skills CLI](https://github.com/vercel-labs/skills).
-- A supported agent (Codex or Claude Code) if using the Agent Skill. Direct REST clients do not require Bun or Node.js.
+- The Agent Skill uses [Bun 1.3+](https://bun.sh/) on your PATH to run its bundled TypeScript CLI from Codex or Claude Code.
+- Installing the skill via the [skills CLI](https://github.com/vercel-labs/skills) also requires Git and Node.js 22.20+ with `npx`.
+- Building, testing, or running the CLI from a source checkout requires Bun 1.3+.
 
 ### Use with your AI agent
 
@@ -81,7 +81,7 @@ These are example prompts, not live results. Use only facts returned by the API 
 
 </details>
 
-### Run the CLI
+### Run the CLI from source
 
 ```bash
 git clone https://github.com/verticeshq/vertices-agent-toolkit.git
@@ -91,7 +91,7 @@ bun run src/cli.ts filters
 bun run src/cli.ts search -q "Java Developer" --country IN --jobage 7
 ```
 
-No runtime dependency installation is required. Discover supported countries with `filters`; India (`IN`) was advertised in the December 2 test. `--jobage` refers to last update, not original publication date. Verify experience, workplace and eligibility against job details.
+The source CLI runs directly under Bun. Discover supported countries with `filters`; India (`IN`) was advertised in the December 2 test. `--jobage` refers to last update, not original publication date. Verify experience, workplace and eligibility against job details.
 
 > **Public API is live.** Anonymous access is for supported personal, non-commercial discovery only. No credentials, alternate hosts or access opt-in. [Usage policy](docs/release-policy.md) · [Terms of Use, Section 8A](https://www.verticeshq.com/terms-of-use).
 
@@ -218,7 +218,8 @@ Per-IP limits are 60 requests/minute overall, 20/minute for search, similar and 
 | --- | --- |
 | `npx skills add` fails | Check Node.js, Git and network access to GitHub. Follow your organization's approved network setup. Use `--copy` for symlink issues only, or the [manual installation](docs/agent-installation.md#manual-installation-fallback). |
 | Agent cannot find the skill | Run `npx skills list` in your project and verify the installed path. Restart the agent if needed. Invoke explicitly using the correct host syntax. |
-| Bun or CLI fails to start | Check `bun --version` and run the bundled CLI with `--help` from its installed path; this needs no network. |
+| Standalone executable fails to start | Check that you extracted the archive for your operating system and CPU, then run `./vertices --help` or `.\vertices.exe --help` in PowerShell. |
+| Skill or source CLI fails to start | Check `bun --version`, then run `bun run src/cli.ts --help` from the CLI directory. |
 | `NETWORK_ERROR` or `TIMEOUT` | Check approved connectivity and use the host's normal command/network approval if offered. Stop if denied; do not bypass the sandbox or switch endpoints. |
 | `BAD_ARGUMENT` | Run `filters` and consult the [CLI reference](skills/vertices-search/url-reference.md) for country syntax and flags. |
 | `BAD_CONFIGURATION` | Use a clean shell without obsolete Vertices access settings. Anonymous production requires no credentials or endpoint override. |
