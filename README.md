@@ -16,12 +16,18 @@ Vertices is an open-source, read-only job discovery toolkit for AI agents and de
 
 ## Quick start
 
-If the [GitHub release](https://github.com/verticeshq/vertices-agent-toolkit/releases)
-includes standalone CLI downloads, choose the archive for your OS and CPU.
-The extracted executable runs without Bun. See the
-[standalone CLI guide](docs/agent-installation.md#standalone-cli).
+### Download the CLI
 
-### Prerequisites
+[Download Vertices CLI](https://github.com/verticeshq/vertices-agent-toolkit/releases/latest) for Windows x64, macOS (Apple Silicon or Intel), or Linux x64. Verify the archive against its `.sha256` file, then extract it. Run these commands from the extracted directory.
+
+```bash
+./vertices --version
+./vertices search -q "Java Developer" --country IN --limit 5 --format table
+```
+
+On Windows PowerShell, use `.\vertices.exe` in place of `./vertices`. Add the executable’s directory to your PATH to run `vertices` from anywhere. See the [standalone CLI guide](docs/agent-installation.md#standalone-cli) for details.
+
+### Prerequisites for the skill and source CLI
 
 - Git and [Bun 1.3+](https://bun.sh/) on your PATH for the skill and CLI.
 - Node.js 22.20+ with `npx` for installation via the [skills CLI](https://github.com/vercel-labs/skills).
