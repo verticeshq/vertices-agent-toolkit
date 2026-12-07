@@ -4,6 +4,32 @@ Anonymous production Agent REST is active and governed by Section 8A of the
 Terms of Use. A six-request Bun smoke passed on December 1, 2026 without
 credentials. The toolkit supports only that public API.
 
+## Standalone CLI
+
+When a release includes CLI assets, download the archive and matching
+`.sha256` file from [GitHub Releases](https://github.com/verticeshq/vertices-agent-toolkit/releases).
+Choose Windows x64, macOS arm64 (Apple Silicon), macOS x64 (Intel), or Linux
+x64. Verify the archive's SHA-256 hash, then extract it and run from that
+directory.
+
+```bash
+./vertices --version
+./vertices filters
+./vertices search -q "Java Developer" --country IN --limit 5
+```
+
+On Windows, use `.\vertices.exe` in PowerShell. Add the extracted directory
+to your PATH to use the `vertices` command from anywhere.
+
+### Build release archives
+
+The **CLI packages** GitHub Actions workflow builds archives and checksums.
+Run it on the commit you intend to release. Download the four platform
+artifacts and attach the archives and their checksum files to a draft release
+whose tag matches the CLI manifest version, such as `v0.3.1`. The automated
+checks exercise the executable offline. Before publishing, use the compiled
+CLI to run `filters` and one search against the advertised country.
+
 ## Local checks
 
 Requires Bun 1.3+ and Git. From the reviewed toolkit checkout:

@@ -2,7 +2,8 @@ import {CliError,apiConfig,errorOutput,resolveId,type Job} from "./helpers.ts";
 import {search,buildSearch} from "./commands/search.ts";
 import {detail} from "./commands/detail.ts";
 import {batch,batchIds,similar,discover,discoveryArgs,filters} from "./commands/discovery.ts";
-const help="Vertices search CLI (read-only; production only)\nsearch -q QUERY [--country IN] [--jobage 7] [--page 1] [--limit 5] [--format json|table|plain]\ndetail ID_OR_URL [--format json|plain]\nbatch ID [ID ...] [--format json|plain]\nsimilar ID_OR_URL [--format json|table|plain]\ncompanies QUERY [--limit 10]\nlocations QUERY [--limit 10]\nfilters [--format json]\nAnonymous production uses no credentials or opt-in. Only the fixed anonymous production host is supported.\nSee ../url-reference.md.";
+import manifest from "../package.json" with { type: "json" };
+const help="Vertices search CLI (read-only; production only)\nsearch -q QUERY [--country IN] [--jobage 7] [--page 1] [--limit 5] [--format json|table|plain]\ndetail ID_OR_URL [--format json|plain]\nbatch ID [ID ...] [--format json|plain]\nsimilar ID_OR_URL [--format json|table|plain]\ncompanies QUERY [--limit 10]\nlocations QUERY [--limit 10]\nfilters [--format json]\nAnonymous production uses no credentials or opt-in. Only the fixed anonymous production host is supported.\nCLI reference: https://github.com/verticeshq/vertices-agent-toolkit/blob/main/skills/vertices-search/url-reference.md";
 function parse(args:string[],allowed:string[]){
   const flags:Record<string,string>=Object.create(null);
   for(let i=0;i<args.length;i+=2){const key=args[i]==="-q"?"query":args[i].startsWith("--")?args[i].slice(2):"",value=args[i+1];
@@ -30,7 +31,14 @@ function printPage(output:Awaited<ReturnType<typeof search>>,format:string){
   }
 }
 export async function main(args:string[]){
-  if(!args.length||args[0]==="--help"||args[0]==="-h"){console.log(help);return;}
+  if (args.length === 1 && args[0] === "--version") {
+    console.log(manifest.version);
+    return;
+  }
+  if(!args.length||args[0]==="--help"||args[0]==="-h"){
+    console.log("Usage: vertices <command> [options]\n  --help     Show this help\n  --version  Show the CLI version\n\n" + help);
+    return;
+  }
   const [command,...rest]=args;
   const commands=["search","detail","batch","similar","companies","locations","filters"];
   if(!commands.includes(command))throw new CliError("BAD_ARGUMENT","Unknown command");
